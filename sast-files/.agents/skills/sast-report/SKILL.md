@@ -6,6 +6,7 @@ description: >-
   *-results.md files and produces sast/final-report.md. Run after all
   vulnerability detection skills complete. Use when asked to generate a final
   report, consolidate findings, or summarize security results.
+version: 0.1.0
 ---
 
 # Final Security Report Generation
@@ -97,7 +98,10 @@ Read each existing result file. For every finding classified as `[VULNERABLE]` o
 Assign each finding a severity level (Critical / High / Medium / Low) using the table above. Sort all findings:
 
 1. Critical first, then High, Medium, Low
-2. Within each tier, sort by confidentiality impact (highest first)
+2. Within each tier, sort by `exploitability` (`reachable` before `conditional` before `unreachable`/`unknown`) when the field is present
+3. Then by confidentiality impact (highest first)
+
+If a finding carries `exploitability: unreachable`, prefer to down-rank it (or flag it for triage) — it is unlikely to be a true positive.
 
 ### Step 4: Write `sast/final-report.md`
 
